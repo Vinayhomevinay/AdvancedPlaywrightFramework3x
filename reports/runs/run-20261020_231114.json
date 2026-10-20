@@ -1,0 +1,6 @@
+{
+  "runId": "20261020_231114",
+  "tests": {
+    "chromium › src\\tests\\login.spec.ts › POM with Login Page Simple › Login with valid credns": "passed"
+  }
+}
