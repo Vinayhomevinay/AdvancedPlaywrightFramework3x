@@ -2,7 +2,7 @@ import { Locator, Page, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class Inventorypage extends BasePage {
-  static readonly PATH = '/playwright/ttacart/index.html';
+  static readonly PATH = '/playwright/ttacart/inventory.html';
 
   // Page Locators
   private readonly title: Locator;
