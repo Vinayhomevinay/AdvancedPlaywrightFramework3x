@@ -26,7 +26,7 @@ export class Inventorypage extends BasePage {
 
   async Open(): Promise<void> {
     this.log.info('Open the inventory page');
-    this.page.goto(Inventorypage.PATH);
+    this.goto(Inventorypage.PATH);
 
   }
 
