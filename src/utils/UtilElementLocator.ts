@@ -3,6 +3,14 @@ import { createLogger, type Logger } from './logger';
 
 export const DEFAULT_ACTION_TIMEOUT_MS=15_000;
 
+/**
+ *  Flex - a selector can be a CSS string or an already-built Locator.
+ *
+ * The TTACart suite uses `data-test` attributes everywhere, so most call sites
+ * pass either:
+ *   - `'[data-test="username"]'`  (a CSS, XPath string), or
+ *   - `page.getByTestId('username')` (a Locator object).
+ */
 export type Flex=string|Locator;
 
 export class UtilElementLocator{
@@ -14,7 +22,7 @@ export class UtilElementLocator{
           this.page=page;
           this.log=createLogger(scope);
     }
-
+     /** this function returns the locator as if it is string then page.locator other wise locator for GetByX */
     private toLocator(target : Flex):Locator{
         
         return typeof target === 'string' ? this.page.locator(target) :target;
