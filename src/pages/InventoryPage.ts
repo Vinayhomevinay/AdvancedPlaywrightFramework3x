@@ -1,29 +1,33 @@
-import { type Locator, type Page } from '@playwright/test';
+import {  Locator, Page,expect } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class Inventorypage {
-  readonly page: Page;
-  readonly title: Locator;
-  readonly firstItemName: Locator;
-  readonly firstItemAddToCart: Locator;
-  readonly cartLink: Locator;
+export class Inventorypage extends BasePage{
+    static readonly PATH = '/playwright/ttacart/index.html';
 
-  constructor(page: Page) {
-    this.page = page;
+     // Page Locators
+    private readonly title: Locator;
+    private readonly firstItemName: Locator;
+    private readonly firstItemAddToCart: Locator;
+    private readonly cartLink: Locator;
 
-    // TTACart tags elements with data-test, not Playwright's default
-    // data-testid, so the page object owns that detail instead of making
-    // every spec declare test.use({ testIdAttribute: 'data-test' }).
-    const byTest = (id: string) => page.locator(`[data-test="${id}"]`);
-
-    this.title = byTest('title');
-    this.firstItemName = byTest('inventory-item-name').first();
-    this.firstItemAddToCart = page.getByRole('button', { name: 'Add to cart' }).first();
-    this.cartLink = byTest('shopping-cart-link');
+  constructor(page: Page,scope:string) {
+      super(page,'Inventory Page');
+      this.title=page.locator('[data-test="title"]');
+      this.firstItemName = page.locator('[data-test="inventory-item-name"]').first();
+      this.firstItemAddToCart = page.getByRole('button', { name: 'Add to cart' }).first();
+      this.cartLink=page.locator('[data-test="shopping-cart-link"]');
   }
 
-  async goto() {
-    await this.page.goto('https://app.thetestingacademy.com/playwright/ttacart/inventory');
-  }
+        async goto() {
+           await this.page.goto('https://app.thetestingacademy.com/playwright/ttacart/inventory');
+          }
+        
+      async Open():Promise<void>{
+        this.log.info('Open the inventory page');
+        this.page.goto(Inventorypage.PATH);
+
+      }    
+
 
   /** Adds the first product and returns its name, so the test can assert on it. */
   async addFirstItemToCart(): Promise<string> {
