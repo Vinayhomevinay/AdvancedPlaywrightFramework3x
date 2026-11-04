@@ -2,7 +2,7 @@ import { test, expect } from '@fixtures/test-base'
 import { credentials } from '@config/credentials'
 import { createLogger } from '@utils/logger';
 import { DataGenerator } from '@utils/DataGenerator';
-import { LoginPage } from '@pages/LoginPage';
+
 
 const log = createLogger('e2e-checkout');
 const FIRST_ITEM_ID = 'test-allthethings-tshirt-red';

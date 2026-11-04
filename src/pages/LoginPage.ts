@@ -29,7 +29,7 @@ export class LoginPage extends BasePage {
 
     async open(): Promise<void> {
         this.log.info('Opening the page');
-        this.page.goto(LoginPage.PATH);
+        await this.goto(LoginPage.PATH);
     }
 
     async loginAs(username: string, password: string): Promise<void> {
