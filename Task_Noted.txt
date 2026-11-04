@@ -1,0 +1,41 @@
+
+
+
+fixtures reh gaya hai usko dekhna hai wo waali class revise karni hai atche se :
+ye sab hone ke baad framework ka revise ek baar firse and then e2e test cases 
+
+
+fixture waali class again dekho(){
+data generated-
+fixtures-
+Fir end to end test case-
+}
+
+aaj raat ko test karenge ek baar :
+
+
+
+'########################################################################################################
+Base page aur uske baad ke pages ko likhunga loginpage,inventory page etc ko poora ek baar 
+
+
+
+ye hone ke baad we will revise the whole advanced playwright framework 
+specific note banaunga mentioning some topics which are practice,and which are theory:
+
+
+
+ first week of november ek baar ye subpart and then next week whole framework again:
+ kal although notes revise ek baar zaroor karenge 
+ 
+ 
+ ek baar bas cartpage tak ka kar dete hai fir ek end to end waala dekh lenge then whole week atche se dekhenge :
+ 
+ pehle subpart of advanced framework 
+ topics:
+ 1)
+ 2)
+ 3)
+ 
+ uske baad advanced playwright framework:
+ 

@@ -27,7 +27,7 @@ export class LoginPage extends BasePage {
     }
 
 
-    async Open(): Promise<void> {
+    async open(): Promise<void> {
         this.log.info('Opening the page');
         this.page.goto(LoginPage.PATH);
     }
