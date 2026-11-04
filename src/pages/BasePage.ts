@@ -26,8 +26,8 @@ export abstract class BasePage{
         this.log= createLogger(scope);
     }
 
-    protected async goto(relativepath:string):Promise<void>{
-        await this.page.goto(relativepath);
+    protected async goto(relativePath:string):Promise<void>{
+        await this.page.goto(relativePath);
         await this.page.waitForLoadState('domcontentloaded');
 
     }
