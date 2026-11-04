@@ -28,6 +28,7 @@ test.describe('First end to end test file', () => {
         await inventoryPage.addToCart(FIRST_ITEM_ID);
         await cartPage.Open();
         expect(await cartPage.rowCount()).toBe(1);
+        await cartPage.checkout();
         await checkoutStepOnePage.assertLoaded();
         await checkoutStepOnePage.fillGuest(customer);
         await checkoutStepOnePage.continue();
