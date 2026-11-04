@@ -3,7 +3,7 @@ import { createLogger } from '@utils/logger';
 import {credentials} from '@config/credentials';
 import {visualStep} from '@utils/visualSteps'
 import{DataGenerator} from '@utils/DataGenerator';
-import { Inventorypage } from '@pages/InventoryPage';
+
 
 const log = createLogger('e2e-checkout with visual steps');
 const FIRST_ITEM_ID = 'test-allthethings-tshirt-red';
@@ -58,5 +58,5 @@ test ('complete checkout page traversal',async({
 
 });
 
-
 });
+

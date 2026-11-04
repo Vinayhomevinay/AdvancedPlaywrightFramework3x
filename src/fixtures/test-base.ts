@@ -13,6 +13,12 @@ type LoginRecord = {
     password: string
 };
 
+export type InvalidLoginState = {
+    loginPage: LoginPage;
+    username: string;
+};
+
+
 const users = LoginTestdata as LoginRecord[];
 const validUser = users.find(({ username }) => username === 'standard_user');
 const invalidUser = users.find(({ username }) => username === 'locked_out_user');
@@ -32,7 +38,7 @@ export type TestFixture = {
     itemDetailPage: ItemDetailPage;
     // Ready-to-use application states
     validlogin:LoginPage;
-    invalidlogin:LoginPage;
+    invalidlogin:InvalidLoginState;
     
 };
 
@@ -61,12 +67,14 @@ export const test = base.extend<TestFixture>({
      validlogin: async ({ loginPage }, use) => {    
         await loginPage.open();
         await loginPage.loginAs(validUser.username,validUser.password);
-
+        await loginPage.waitForLoginButtonHidden();
+        await use(loginPage);
     },
     invalidlogin:async({page,loginPage},use)=>{
         await  loginPage.open();
         await  loginPage.loginAs(invalidUser.username,invalidUser.password);
         await expect(page.locator('[data-test="error"]')).toBeVisible();
+        await use({ loginPage, username: invalidUser.username });
     }
 
 
