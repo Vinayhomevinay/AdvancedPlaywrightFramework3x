@@ -8,10 +8,10 @@ const log = createLogger('e2e-checkout');
 const FIRST_ITEM_ID = 'test-allthethings-tshirt-red';
 test.describe('First end to end test file', () => {
 
-    test.beforeEach('Have a login page', async ({ loginPage }) => {
-
-        loginPage.open();
-        loginPage.loginAs(credentials.standardUser, credentials.password);
+    test.beforeEach('test login' ,async ({ loginPage }) => {
+        log.info(`Step 1: logging in as ${credentials.standardUser}`);
+        await loginPage.open();
+        await loginPage.loginAs(credentials.standardUser, credentials.password);
 
     });
 
@@ -21,11 +21,13 @@ test.describe('First end to end test file', () => {
         cartPage,
         checkoutStepOnePage,
         checkoutStepTwoPage,
-        checkoutCompletePage }) => {
+        checkoutCompletePage, 
+    }) => {
         const customer = DataGenerator.checkoutCustomer();
         await inventoryPage.Open();
         await inventoryPage.addToCart(FIRST_ITEM_ID);
         await cartPage.Open();
+        expect(await cartPage.rowCount()).toBe(1);
         await checkoutStepOnePage.assertLoaded();
         await checkoutStepOnePage.fillGuest(customer);
         await checkoutStepOnePage.continue();
