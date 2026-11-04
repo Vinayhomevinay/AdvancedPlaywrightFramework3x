@@ -11,7 +11,7 @@ test.describe('First end to end test file', () => {
     test.beforeEach('Have a login page', async ({ loginPage }) => {
 
         loginPage.open();
-        loginPage.loginAs(credentials.username, credentials.password);
+        loginPage.loginAs(credentials.standardUser, credentials.password);
 
     });
 

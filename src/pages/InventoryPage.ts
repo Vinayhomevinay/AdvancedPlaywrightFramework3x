@@ -24,11 +24,12 @@ export class Inventorypage extends BasePage {
         this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
     }
 
-  async Open(): Promise<void> {
-    this.log.info('Open the inventory page');
-   await  this.goto(Inventorypage.PATH);
+    async Open(): Promise<void> {
+        this.log.info('Open the inventory page');
+        await this.goto(Inventorypage.PATH);
+        await this.assertLoaded();
 
-  }
+    }
 
 
   async assertLoaded(): Promise<void> {
