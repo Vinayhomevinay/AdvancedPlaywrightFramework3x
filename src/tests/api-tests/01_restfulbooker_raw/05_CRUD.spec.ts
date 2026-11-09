@@ -97,8 +97,37 @@ test.describe.serial('Implementing CRUD and interfaces', () => {
 
         });
         
-
     });
+
+    test('TC#3 @p0 - Update booking', async ({ request }) => {
+
+
+        await test.step('Update booking', async () => {
+
+            const token = bookingflowstate.token;
+            const bookingId = bookingflowstate.bookingid;
+            if (!token || !bookingId) {
+                throw new Error('Create token and create booking tests must pass before update booking.');
+            }
+
+             const responseData = await request.put(`${URLBase}/booking/${bookingId}`, {
+                headers: {
+                    ...headers,
+                    Cookie:`token=${token}`
+                },
+                data: payload,
+            });
+
+            expect(responseData.status()).toBe(200);
+            const data = await responseData.json() as BookingPayload;
+            expect(data.firstname).toBe(payload.firstname);
+            expect(data.lastname).toBe(payload.lastname);
+
+            logger.info(`Updated booking id ${bookingId}: ${data.firstname} ${data.lastname}`);
+
+        });
+   });
+
 
 
 
