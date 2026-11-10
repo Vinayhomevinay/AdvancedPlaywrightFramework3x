@@ -108,7 +108,7 @@ export class ApiHelper {
     /**
     * Convenience method for POST requests
     */
-    async post(url: string, options?: Omit<ApiRequestOptions, 'url' | 'method'>): Promise<APIResponse> {
+    async post(url: string, options?: Omit<ApiRequestOptions, 'url' | 'method'|'data'>): Promise<APIResponse> {
         return this.callApi({ url, method: 'POST', ...options });
 
     }
