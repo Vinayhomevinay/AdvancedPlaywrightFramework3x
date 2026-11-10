@@ -54,7 +54,7 @@ test.describe.serial('Implementing CRUD and interfaces', () => {
     };
 
     const bookingflowstate: BookingFlowState = {};
-    process.env.TTA_ENV = 'api';
+    
         const URLBase = process.env.API_BASE_URL;
 
     test('Describe test running as auth token', async ({ request }) => {
