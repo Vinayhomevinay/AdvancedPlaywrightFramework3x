@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
-import { BookingApi } from '../api/BookingApi';
-import { url } from 'node:inspector';
+import { BookingApi } from '@api/BookingApi';
+
 
 export type BookerFixtures = {
     bookingApi: BookingApi;

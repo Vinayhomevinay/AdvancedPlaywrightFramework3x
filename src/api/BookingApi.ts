@@ -48,7 +48,7 @@ export class BookingApi {
 
     constructor(
         context: ApiContext,
-        baseUrl: 'https://restful-booker.herokuapp.com',
+        baseUrl= 'https://restful-booker.herokuapp.com',
         credentials: { username?: string, password?: string } = {},
     ) {
         this.apiHelper = new ApiHelper(context);
@@ -82,6 +82,19 @@ export class BookingApi {
         if (explicitToken !== undefined) return send(explicitToken);
         const res = await send(await this.getToken());
         return res.status() === TOKEN_REJECTED ? send(await this.getToken(true)) : res;
+    }
+
+    async getBooking(id: number): Promise<Booking> {
+        const response = await this.getBookingResponse(id);
+        if (!this.apiHelper.isSuccess(response)) {
+            throw new Error(`[BookingApi] GET /booking/${id} failed: ${response.status()}`);
+        }
+        return this.apiHelper.parseJsonResponse<Booking>(response);
+    }
+
+     /** GET /booking/{id} -> raw response, so callers can assert status (e.g. 404). */
+    async getBookingResponse(id: number): Promise<APIResponse> {
+        return this.apiHelper.get(`${this.baseUrl}/booking/${id}`);
     }
 
     /**
