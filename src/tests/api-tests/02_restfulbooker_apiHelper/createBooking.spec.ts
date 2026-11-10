@@ -1,6 +1,6 @@
 import{test,expect} from '@playwright/test';
 import{createLogger, logger} from '@utils/logger';
-import { ApiHelper } from '@utils/apiHelper';   
+import { ApiHelper } from '@utils/ApiHelper';   
 
 
 const log=createLogger('Create Booking');
