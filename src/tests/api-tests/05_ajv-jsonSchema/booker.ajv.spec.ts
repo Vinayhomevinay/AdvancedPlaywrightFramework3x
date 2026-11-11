@@ -2,7 +2,16 @@ import {test,expect} from '@fixtures/booker.fixtures';
 import { buildBookingFromGenerator } from '@testdata/booking.data';
 import {JSONPath} from 'jsonpath-plus';
 import Ajv from 'ajv';
-import addFormarts from 'ajv-formats';
+import addFormats from 'ajv-formats';
+import createBookingSchema from '@testdata/jsonschema/create-booking.schema.json';
+
+// Compile the schema once for the whole file. allErrors reports every broken
+// field, not just the first; ajv-formats adds the "date" format the schema uses.
+const ajv = new Ajv({ allErrors: true });
+addFormats(ajv);
+// Use the installed Ajv package; its default draft is 7, so declare that
+// dialect for this schema rather than requiring the separate draft-04 package.
+const validateCreateBooking =ajv.compile(createBookingSchema);
 
 
 test.describe.serial('@e2e @p0 Level3 -Booking lifecycle',()=>{
