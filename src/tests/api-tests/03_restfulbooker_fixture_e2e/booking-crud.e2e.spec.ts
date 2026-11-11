@@ -1,4 +1,3 @@
-import { BookingApi } from '@api/BookingApi';
 import {test,expect} from '@fixtures/booker.fixtures';
 import { buildBookingFromGenerator } from '@testdata/booking.data';
 
