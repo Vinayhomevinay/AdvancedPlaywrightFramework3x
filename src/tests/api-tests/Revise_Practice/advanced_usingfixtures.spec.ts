@@ -1,20 +1,17 @@
-import {test,expect} from '@fixtures/booker.fixtures';
+import { test, expect } from '@fixtures/booker.fixtures';
+import { buildBookingFromGenerator } from '@testdata/booking.data';
 
-test('test using the actual fixtures',async({bookingApi})=>{
-    
-    const payload={
-  "firstname": "John",
-  "lastname": "Brown",
-  "totalprice": 111,
-  "depositpaid": true,
-  "bookingdates": {
-    "checkin": "2026-12-01",
-    "checkout": "2026-12-05"
-  },
-  "additionalneeds": "Breakfast"
-};
+test('test using the actual fixtures', async ({ bookingApi }) => {
+  let bookingId: number;
 
-const responseData= await bookingApi.createBooking(payload);
+  const responseData = await bookingApi.createBooking(
+    buildBookingFromGenerator({ firstname: 'Vinay', depositpaid: true }),
+  );
+
+  expect(responseData.booking.firstname).toBe('Vinay');
+  expect(responseData.booking.depositpaid).toBe(true);
+  bookingId = responseData.bookingid;
+  console.log(responseData.booking.lastname);
 
 
 

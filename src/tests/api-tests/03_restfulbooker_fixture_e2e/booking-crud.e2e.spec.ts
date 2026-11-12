@@ -5,10 +5,11 @@ test.describe.serial('@e2e @p0 Level3 -Booking lifecycle',()=>{
     let bookingId:number;
     test('create a booking',async({bookingApi})=>{
         const{bookingid,booking}=await bookingApi.createBooking(
-            buildBookingFromGenerator({firstname: 'E2E', lastname: 'Journey' }),
+            buildBookingFromGenerator({firstname: 'E2E', totalprice: 125 }),
         );
         expect(bookingid).toBeGreaterThan(0);
         expect (booking.firstname).toBe('E2E');
+        expect(booking.totalprice).toBe(125);
         bookingId = bookingid;
     });
 
