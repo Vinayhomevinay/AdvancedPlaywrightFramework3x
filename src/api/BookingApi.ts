@@ -188,7 +188,11 @@ export class BookingApi {
         );
         return response.status();
     }
-
+    async healthcheck():Promise<APIResponse>{
+        //const response = this.apiHelper.get(`${this.baseUrl}/ping`);
+        return this.apiHelper.get(`${this.baseUrl}/ping`);
+        //return response.status();
+    }
 
 
 }
