@@ -52,7 +52,7 @@ export class BookingApi {
 
     constructor(
         context: ApiContext,
-        baseUrl = 'https://restful-booker.herokuapp.com',
+        baseUrl = process.env.API_BASE_URL??'',
         credentials: { username?: string; password?: string } = {},
     ) {
         this.apiHelper = new ApiHelper(context);
