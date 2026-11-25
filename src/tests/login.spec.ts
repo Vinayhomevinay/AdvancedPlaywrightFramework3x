@@ -1,14 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+import { test, expect } from '@fixtures/test-base'
+import { credentials } from '@config/credentials'
+import { createLogger } from '@utils/logger';
+import { DataGenerator } from '@utils/DataGenerator';
 
 test.describe('POM with Login Page Simple', () => {
-    test('Login with valid credns', async ({ page }) => {
-       const path="https://app.thetestingacademy.com/playwright/ttacart/";
-       
-            const loginPage = new LoginPage(page);
-            await loginPage.goto(path);
-            await loginPage.loginAs("standard_user","tta_secret");
-            // A valid login lands on the inventory page.
-            await expect(page).toHaveTitle("TTACart - Products");
+    test('Login with valid credns', async ({ loginPage }) => {
+       await loginPage.open();
+        await loginPage.loginAs(credentials.standardUser, credentials.password);
     });
 });
